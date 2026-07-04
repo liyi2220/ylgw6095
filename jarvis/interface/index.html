@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S. — Office Interface</title>
+  <link rel="stylesheet" href="css/jarvis-theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 启动动画 -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-content">
+      <div class="boot-logo">J.A.R.V.I.S.</div>
+      <div class="boot-subtitle">Just A Rather Very Intelligent System</div>
+      <div class="boot-progress">
+        <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+        <div class="boot-status" id="boot-status">Initializing core systems...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="main-interface" class="main-interface hidden">
+    <!-- 顶部 HUD -->
+    <header class="hud-header">
+      <div class="hud-left">
+        <span class="hud-logo">J.A.R.V.I.S.</span>
+        <span class="hud-version">v1.0.0</span>
+      </div>
+      <div class="hud-center">
+        <span class="hud-time" id="clock">00:00:00</span>
+        <span class="hud-date" id="date">YYYY-MM-DD</span>
+      </div>
+      <div class="hud-right">
+        <span class="status-dot online" id="status-dot"></span>
+        <span class="status-text" id="status-text">ONLINE</span>
+      </div>
+    </header>
+
+    <!-- 全息网格背景 -->
+    <div class="hologrid"></div>
+
+    <!-- 主内容区 -->
+    <main class="dashboard">
+      <!-- 左侧：系统监控 -->
+      <section class="panel system-panel">
+        <div class="panel-header">
+          <h3>⚡ SYSTEM STATUS</h3>
+          <span class="panel-live">LIVE</span>
+        </div>
+        <div class="panel-body">
+          <div class="metric" id="cpu-metric">
+            <label>CPU</label>
+            <div class="metric-bar"><div class="metric-fill" style="width: 12%"></div></div>
+            <span class="metric-value">12%</span>
+          </div>
+          <div class="metric" id="mem-metric">
+            <label>MEMORY</label>
+            <div class="metric-bar"><div class="metric-fill" style="width: 34%"></div></div>
+            <span class="metric-value">34%</span>
+          </div>
+          <div class="metric" id="net-metric">
+            <label>NETWORK</label>
+            <div class="metric-bar"><div class="metric-fill" style="width: 78%"></div></div>
+            <span class="metric-value">78 Mbps</span>
+          </div>
+          <div class="metric" id="temp-metric">
+            <label>TEMP</label>
+            <div class="metric-bar"><div class="metric-fill orange" style="width: 45%"></div></div>
+            <span class="metric-value">45°C</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 中间：对话终端 -->
+      <section class="panel terminal-panel">
+        <div class="panel-header">
+          <h3>💬 COMMAND INTERFACE</h3>
+          <span class="panel-live">ACTIVE</span>
+        </div>
+        <div class="panel-body">
+          <div class="terminal-output" id="terminal-output">
+            <div class="terminal-line system">
+              <span class="timestamp">[07:00:00]</span>
+              <span class="prefix">JARVIS:</span>
+              <span class="text">Good morning, Sir. All systems are fully operational. How may I assist you?</span>
+            </div>
+          </div>
+          <div class="terminal-input-area">
+            <span class="input-prefix">$</span>
+            <input type="text" id="command-input" class="terminal-input" placeholder="Type a command or say 'Hey JARVIS'..." autocomplete="off">
+            <button class="voice-btn" id="voice-btn" title="Voice Command">🎙️</button>
+            <button class="send-btn" id="send-btn" title="Execute">➤</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：任务与日志 -->
+      <section class="panel tasks-panel">
+        <div class="panel-header">
+          <h3>📋 MISSION LOG</h3>
+          <span class="panel-live">REC</span>
+        </div>
+        <div class="panel-body">
+          <ul class="log-list" id="log-list">
+            <li class="log-item success">
+              <span class="log-time">07:00</span>
+              <span class="log-icon">✓</span>
+              <span class="log-text">System boot complete</span>
+            </li>
+            <li class="log-item info">
+              <span class="log-time">07:00</span>
+              <span class="log-icon">ℹ</span>
+              <span class="log-text">AI engine loaded</span>
+            </li>
+            <li class="log-item info">
+              <span class="log-time">07:00</span>
+              <span class="log-icon">ℹ</span>
+              <span class="log-text">Voice engine ready</span>
+            </li>
+            <li class="log-item warning">
+              <span class="log-time">07:00</span>
+              <span class="log-icon">⚠</span>
+              <span class="log-text">Home integration pending</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部 HUD -->
+    <footer class="hud-footer">
+      <div class="footer-left">
+        <span class="footer-label">LOCATION:</span>
+        <span class="footer-value">Malibu, CA</span>
+      </div>
+      <div class="footer-center">
+        <span class="footer-label">WEATHER:</span>
+        <span class="footer-value">72°F — Scattered Clouds</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-label">UPTIME:</span>
+        <span class="footer-value" id="uptime">00:00:00</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/jarvis-ui.js"></script>
+</body>
+</html>

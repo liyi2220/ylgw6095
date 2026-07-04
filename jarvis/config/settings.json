@@ -1,0 +1,30 @@
+{
+  "project": "J.A.R.V.I.S. Office",
+  "version": "1.0.0",
+  "author": "liyi2220",
+  "description": "Just A Rather Very Intelligent System",
+  "wake_words": ["Hey JARVIS", "贾维斯", "Jarvis"],
+  "voice": {
+    "engine": "edge-tts",
+    "language": "zh-CN",
+    "rate": 180,
+    "pitch": 0
+  },
+  "ai": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "temperature": 0.7,
+    "max_tokens": 2048
+  },
+  "system": {
+    "monitor_interval": 5,
+    "log_level": "INFO",
+    "debug_mode": false
+  },
+  "theme": {
+    "primary_color": "#00D4FF",
+    "secondary_color": "#0A1628",
+    "accent_color": "#FF6B00",
+    "font_family": "Orbitron, 'Courier New', monospace"
+  }
+}

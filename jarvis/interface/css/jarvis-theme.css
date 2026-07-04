@@ -1,0 +1,517 @@
+/* J.A.R.V.I.S. Holographic UI Theme */
+/* Primary: #00D4FF | Secondary: #0A1628 | Accent: #FF6B00 */
+
+:root {
+  --jarvis-primary: #00D4FF;
+  --jarvis-secondary: #0A1628;
+  --jarvis-accent: #FF6B00;
+  --jarvis-bg: #050a14;
+  --jarvis-panel: rgba(10, 22, 40, 0.85);
+  --jarvis-text: #e0f7ff;
+  --jarvis-dim: #5a7a8a;
+  --jarvis-success: #00ff88;
+  --jarvis-warning: #ffaa00;
+  --jarvis-danger: #ff3366;
+  --font-hud: 'Orbitron', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--jarvis-bg);
+  color: var(--jarvis-text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+/* ── Boot Screen ── */
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jarvis-bg);
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+.boot-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot-content {
+  text-align: center;
+  animation: bootFadeIn 1s ease;
+}
+
+.boot-logo {
+  font-family: var(--font-hud);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--jarvis-primary);
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 30px var(--jarvis-primary), 0 0 60px rgba(0, 212, 255, 0.3);
+}
+
+.boot-subtitle {
+  font-size: 1rem;
+  color: var(--jarvis-dim);
+  letter-spacing: 0.15em;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+}
+
+.boot-progress {
+  margin-top: 3rem;
+  width: 400px;
+}
+
+.boot-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.boot-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--jarvis-primary), var(--jarvis-accent));
+  animation: bootFill 2s ease forwards;
+}
+
+.boot-status {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--jarvis-dim);
+  letter-spacing: 0.05em;
+}
+
+@keyframes bootFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bootFill {
+  0%   { width: 0%; }
+  30%  { width: 40%; }
+  60%  { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* ── Hologrid Background ── */
+.hologrid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HUD Header ── */
+.hud-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: linear-gradient(180deg, rgba(5, 10, 20, 0.95) 0%, rgba(5, 10, 20, 0.6) 100%);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  z-index: 100;
+}
+
+.hud-left, .hud-right, .hud-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-logo {
+  font-family: var(--font-hud);
+  font-size: 1.2rem;
+  color: var(--jarvis-primary);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.hud-version {
+  font-size: 0.75rem;
+  color: var(--jarvis-dim);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.hud-time {
+  font-family: var(--font-hud);
+  font-size: 1.3rem;
+  color: var(--jarvis-primary);
+  letter-spacing: 0.05em;
+}
+
+.hud-date {
+  font-size: 0.8rem;
+  color: var(--jarvis-dim);
+  margin-left: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--jarvis-success);
+  box-shadow: 0 0 8px var(--jarvis-success);
+  animation: pulse 2s infinite;
+}
+
+.status-text {
+  font-size: 0.8rem;
+  color: var(--jarvis-success);
+  letter-spacing: 0.1em;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ── Main Dashboard ── */
+.main-interface {
+  height: 100vh;
+  padding: 66px 20px 50px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.main-interface.hidden {
+  display: none;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 16px;
+  height: 100%;
+}
+
+/* ── Panel ── */
+.panel {
+  background: var(--jarvis-panel);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.05), inset 0 0 40px rgba(0, 212, 255, 0.02);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.1), inset 0 0 40px rgba(0, 212, 255, 0.03);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(0, 212, 255, 0.05);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.panel-header h3 {
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--jarvis-primary);
+  text-shadow: 0 0 6px rgba(0, 212, 255, 0.3);
+}
+
+.panel-live {
+  font-size: 0.65rem;
+  color: var(--jarvis-success);
+  letter-spacing: 0.15em;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.panel-body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* ── System Metrics ── */
+.metric {
+  margin-bottom: 16px;
+}
+
+.metric:last-child { margin-bottom: 0; }
+
+.metric label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--jarvis-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.metric-bar {
+  height: 6px;
+  background: rgba(0, 212, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.metric-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--jarvis-primary), rgba(0, 212, 255, 0.6));
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.metric-fill.orange {
+  background: linear-gradient(90deg, var(--jarvis-accent), rgba(255, 107, 0, 0.6));
+}
+
+.metric-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 2px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.metric-value {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--jarvis-primary);
+  text-align: right;
+  margin-top: 4px;
+  font-family: var(--font-hud);
+}
+
+/* ── Terminal ── */
+.terminal-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-panel .panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.terminal-output {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.terminal-line {
+  margin-bottom: 8px;
+  animation: lineIn 0.3s ease;
+}
+
+.terminal-line .timestamp {
+  color: var(--jarvis-dim);
+  font-size: 0.75rem;
+  margin-right: 8px;
+}
+
+.terminal-line .prefix {
+  color: var(--jarvis-primary);
+  font-weight: bold;
+  margin-right: 6px;
+  text-shadow: 0 0 4px rgba(0, 212, 255, 0.3);
+}
+
+.terminal-line.user .prefix {
+  color: var(--jarvis-accent);
+}
+
+.terminal-line .text {
+  color: var(--jarvis-text);
+}
+
+@keyframes lineIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Terminal Input */
+.terminal-input-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0, 212, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.input-prefix {
+  color: var(--jarvis-primary);
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--jarvis-text);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  outline: none;
+  caret-color: var(--jarvis-primary);
+}
+
+.terminal-input::placeholder {
+  color: var(--jarvis-dim);
+}
+
+.voice-btn, .send-btn {
+  background: transparent;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  color: var(--jarvis-primary);
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.voice-btn:hover, .send-btn:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--jarvis-primary);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+.voice-btn.recording {
+  background: rgba(255, 51, 102, 0.2);
+  border-color: var(--jarvis-danger);
+  color: var(--jarvis-danger);
+  animation: pulse 1s infinite;
+}
+
+/* ── Log List ── */
+.log-list {
+  list-style: none;
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.05);
+  font-size: 0.8rem;
+  animation: lineIn 0.3s ease;
+}
+
+.log-time {
+  color: var(--jarvis-dim);
+  font-size: 0.75rem;
+  min-width: 36px;
+}
+
+.log-icon {
+  width: 18px;
+  text-align: center;
+}
+
+.log-text {
+  color: var(--jarvis-text);
+}
+
+.log-item.success .log-icon { color: var(--jarvis-success); }
+.log-item.warning .log-icon { color: var(--jarvis-warning); }
+.log-item.danger .log-icon { color: var(--jarvis-danger); }
+.log-item.info .log-icon { color: var(--jarvis-primary); }
+
+/* ── HUD Footer ── */
+.hud-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: linear-gradient(0deg, rgba(5, 10, 20, 0.95) 0%, rgba(5, 10, 20, 0.6) 100%);
+  border-top: 1px solid rgba(0, 212, 255, 0.1);
+  z-index: 100;
+}
+
+.footer-left, .footer-center, .footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.footer-label {
+  color: var(--jarvis-dim);
+  letter-spacing: 0.1em;
+}
+
+.footer-value {
+  color: var(--jarvis-primary);
+  font-family: var(--font-hud);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.4);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+  .panel { min-height: 200px; }
+}
